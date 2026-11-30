@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { db } from '@/api/db';
 import { motion } from 'framer-motion';
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -50,12 +50,12 @@ export default function Analytics() {
 
   const { data: hotspots = [], isLoading: hotspotsLoading } = useQuery({
     queryKey: ['hotspots'],
-    queryFn: () => base44.entities.WaterLoggingHotspot.list()
+    queryFn: () => db.entities.WaterLoggingHotspot.list()
   });
 
   const { data: preparedness = [], isLoading: prepLoading } = useQuery({
     queryKey: ['preparedness'],
-    queryFn: () => base44.entities.WardPreparedness.list()
+    queryFn: () => db.entities.WardPreparedness.list()
   });
 
   // Zone-wise hotspot distribution

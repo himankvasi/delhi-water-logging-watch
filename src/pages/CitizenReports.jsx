@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { db } from "@/api/db";
 import { useAuth } from "@/lib/AuthContext";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -69,12 +69,12 @@ export default function CitizenReports() {
 
   const { data: reports = [], isLoading } = useQuery({
     queryKey: ["citizen-reports", isAuthenticated],
-    queryFn: () => base44.entities.CitizenReport.list("-created_date"),
+    queryFn: () => db.entities.CitizenReport.list("-created_date"),
   });
 
   const updateStatusMutation = useMutation({
     mutationFn: ({ id, status, notes }) =>
-      base44.entities.CitizenReport.update(id, {
+      db.entities.CitizenReport.update(id, {
         status,
         resolution_notes: notes,
         resolved_date: status === "Resolved" ? new Date().toISOString().split("T")[0] : undefined,

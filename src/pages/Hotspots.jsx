@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { db } from '@/api/db';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   MapPin, Plus, Search, Filter, AlertTriangle, 
@@ -48,11 +48,11 @@ export default function Hotspots() {
 
   const { data: hotspots = [], isLoading } = useQuery({
     queryKey: ['hotspots'],
-    queryFn: () => base44.entities.WaterLoggingHotspot.list()
+    queryFn: () => db.entities.WaterLoggingHotspot.list()
   });
 
   const deleteMutation = useMutation({
-    mutationFn: (id) => base44.entities.WaterLoggingHotspot.delete(id),
+    mutationFn: (id) => db.entities.WaterLoggingHotspot.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['hotspots'] });
       setDeleteConfirm(null);

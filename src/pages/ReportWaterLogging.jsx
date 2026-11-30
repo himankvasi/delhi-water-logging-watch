@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { db } from "@/api/db";
 import { motion } from "framer-motion";
 import { AlertCircle, CheckCircle, Phone, Info } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -14,7 +14,7 @@ export default function ReportWaterLogging() {
 
   const { data: authorities = [] } = useQuery({
     queryKey: ["authorities"],
-    queryFn: () => base44.entities.AuthorityContact.list(),
+    queryFn: () => db.entities.AuthorityContact.list(),
   });
 
   // Filter authorities based on selected zone or show "All" zones

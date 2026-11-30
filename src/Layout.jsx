@@ -28,7 +28,7 @@ export default function Layout({ children, currentPageName }) {
       <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white border-b border-slate-200 z-50 flex items-center justify-between px-4">
         <div className="flex items-center gap-3">
           <img 
-            src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6957d53c8caea5d37596aa86/772594233_9.jpg" 
+            src="/logo.jpg" 
             alt="DW-MAP Logo" 
             className="h-10 w-auto"
           />
@@ -66,7 +66,7 @@ export default function Layout({ children, currentPageName }) {
         <div className="h-20 flex items-center px-6 border-b border-slate-100">
           <div className="flex items-center gap-3">
             <img 
-              src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6957d53c8caea5d37596aa86/772594233_9.jpg" 
+              src="/logo.jpg" 
               alt="DW-MAP Logo" 
               className="h-12 w-auto"
             />

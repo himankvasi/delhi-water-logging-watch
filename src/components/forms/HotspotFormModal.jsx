@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { db } from '@/api/db';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -55,7 +55,7 @@ export default function HotspotFormModal({ hotspot, open, onClose }) {
   }, [hotspot, open]);
 
   const createMutation = useMutation({
-    mutationFn: (data) => base44.entities.WaterLoggingHotspot.create(data),
+    mutationFn: (data) => db.entities.WaterLoggingHotspot.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['hotspots'] });
       onClose();
@@ -63,7 +63,7 @@ export default function HotspotFormModal({ hotspot, open, onClose }) {
   });
 
   const updateMutation = useMutation({
-    mutationFn: ({ id, data }) => base44.entities.WaterLoggingHotspot.update(id, data),
+    mutationFn: ({ id, data }) => db.entities.WaterLoggingHotspot.update(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['hotspots'] });
       onClose();

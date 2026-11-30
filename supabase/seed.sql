@@ -1,4 +1,4 @@
--- Sample data moved over from the original Base44 app.
+-- Sample data for the app.
 -- Citizen reports are not included in the public repo.
 
 insert into public.authority_contacts (id, created_date, updated_date, department_name, zone, contact_person, designation, phone_primary, phone_secondary, email, office_address, working_hours, emergency_available, responsibility_area) values

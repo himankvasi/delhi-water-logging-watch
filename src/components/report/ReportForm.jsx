@@ -11,7 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { MapPin, Camera, Upload, Loader2 } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { db } from "@/api/db";
 
 const ZONES = [
   "North",
@@ -81,7 +81,7 @@ export default function ReportForm({ onSubmitSuccess }) {
     setUploadingPhotos(true);
     try {
       const uploadPromises = files.map(async (file) => {
-        const result = await base44.integrations.Core.UploadFile({ file });
+        const result = await db.integrations.Core.UploadFile({ file });
         return result.file_url;
       });
 
@@ -109,7 +109,7 @@ export default function ReportForm({ onSubmitSuccess }) {
 
     setLoading(true);
     try {
-      await base44.entities.CitizenReport.create(formData);
+      await db.entities.CitizenReport.create(formData);
       
       // Reset form
       setFormData({

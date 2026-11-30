@@ -37,6 +37,3 @@ Row-level security is on for every table:
 4. `npm install`, then `npm run dev`.
 5. To use the admin pages, add a user under Authentication -> Users in Supabase and sign in from the **Admin** page.
 
-## History
-
-The first version was prototyped on Base44. It was then moved to its own Supabase backend: the data access layer in `src/api/base44Client.js` keeps the original call shape, but every call now goes to Supabase.

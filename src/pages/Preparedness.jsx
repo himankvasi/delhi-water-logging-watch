@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { db } from '@/api/db';
 import { motion } from 'framer-motion';
 import { 
   Shield, Building2, Search, CheckCircle2, 
@@ -44,7 +44,7 @@ export default function Preparedness() {
 
   const { data: wards = [], isLoading } = useQuery({
     queryKey: ['preparedness'],
-    queryFn: () => base44.entities.WardPreparedness.list()
+    queryFn: () => db.entities.WardPreparedness.list()
   });
 
   const filteredWards = useMemo(() => {

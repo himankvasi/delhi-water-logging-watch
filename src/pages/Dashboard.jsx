@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { db } from '@/api/db';
 import { motion } from 'framer-motion';
 import { 
   Droplets, AlertTriangle, Shield, MapPin, 
@@ -25,12 +25,12 @@ export default function Dashboard() {
 
   const { data: hotspots = [], isLoading: hotspotsLoading } = useQuery({
     queryKey: ['hotspots'],
-    queryFn: () => base44.entities.WaterLoggingHotspot.list()
+    queryFn: () => db.entities.WaterLoggingHotspot.list()
   });
 
   const { data: preparedness = [], isLoading: preparednessLoading } = useQuery({
     queryKey: ['preparedness'],
-    queryFn: () => base44.entities.WardPreparedness.list()
+    queryFn: () => db.entities.WardPreparedness.list()
   });
 
   const filteredHotspots = useMemo(() => {
